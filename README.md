@@ -118,14 +118,22 @@ sharing order across from Unit store-s to Unit store-n needs a sharing partner e
 ## How it works
 
 - `rootOf()` and `inScope()` walk the parents of a Unit; `subtreeOf()`
-  lists what a Scope covers
+  lists what a Scope covers; `roots()`, `hasUnit()`, `parentOf()`,
+  `childrenOf()`, `ancestorsOf()` and `infoOf()` answer the rest about the
+  tree
+- `groupsOf()` and `unitsOf()` list the groups and Units of a user from
+  the memberships
+- `select()` and `selects()` resolve a `UnitSelector`: IDs, the children
+  of a Unit, the Units below a Unit, a category or a function
+- `directionOf()` tells where a receiving Unit stands, seen from an Owner
+  Unit: `self`, `down`, `up`, `across` or `otherTenant`
 - `unitRelease()` answers step 5 of `can()`: the widest sharing partner
   entry from the Owner Unit to the Unit of the subject; a link to another
   Tenant only ever reads
 - `mayShare()` checks a release before it is written: free directions of
   the `ShareRule` (default: `self` and `down`), otherwise a sharing partner
   entry that covers access and mode; across Tenants a copy also needs the
-  receiver's acceptance
+  receiver's acceptance (`accepts()`)
 - With `{ cache: true }` the Root Unit, the Units above a Unit and the
   releases between two Units are remembered for the lifetime of the
   instance. A performance test measures `can()` in a group of 22,000 Units

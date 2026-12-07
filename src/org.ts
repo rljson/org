@@ -74,10 +74,12 @@ export class Org implements OrgResolver {
     const groups = new Set(heads(rows.groups).map((g) => g.id));
     for (const row of heads(rows.memberships)) {
       if (row.revoked) continue;
+      // Rows come from synchronized data: an unknown container type is
+      // reported, never trusted
       const known =
         row.containerType === 'unit'
           ? this._isValid(row.containerId)
-          : groups.has(row.containerId);
+          : row.containerType === 'group' && groups.has(row.containerId);
       if (!known) {
         this._issues.push(
           `membership ${row.id} names the unknown ${row.containerType} ${row.containerId}`,

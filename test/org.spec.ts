@@ -156,6 +156,12 @@ describe.each<OrgOptions>([{ cache: false }, { cache: true }])(
                 containerType: 'unit',
                 containerId: 'nowhere',
               },
+              {
+                id: 'm4',
+                userId: 'ada',
+                containerType: 'team' as 'group',
+                containerId: 'designers',
+              },
             ],
           },
           options,
@@ -165,6 +171,7 @@ describe.each<OrgOptions>([{ cache: false }, { cache: true }])(
         expect(ended.issues).toEqual([
           'membership m2 names the unknown group ghosts',
           'membership m3 names the unknown unit nowhere',
+          'membership m4 names the unknown team designers',
         ]);
       });
     });

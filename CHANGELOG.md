@@ -4,7 +4,9 @@
 
 - `Org` builds the organization from plain rows: Units stored flat with the
   ID of their parent, groups, memberships, sharing partner entries and
-  acceptances; the last row of every ID counts, withdrawn rows are dropped
+  acceptances; the last row of every ID counts, withdrawn rows are dropped;
+  memberships in an unknown Unit, group or container type are reported in
+  `issues`
 - A Unit without a parent is a Root Unit, the boundary of a Tenant; Units
   with an unknown parent or a loop of parents are reported in `issues` and
   belong to no Tenant
