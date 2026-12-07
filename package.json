@@ -1,6 +1,6 @@
 {
   "name": "@rljson/org",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Organizes Units in a Tenant tree and resolves Scopes, groups and sharing rules",
   "homepage": "https://github.com/rljson/org",
   "bugs": "https://github.com/rljson/org/issues",
@@ -48,5 +48,8 @@
     "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@rljson/access-control": "0.1.1"
   }
 }

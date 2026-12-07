@@ -1,0 +1,32 @@
+// @license
+// Copyright (c) rljson
+//
+// Use of this source code is governed by terms that can be
+// found in the LICENSE file in the root of this package.
+
+{
+  // The package name, as declared in pubspec.yaml / package.json.
+  "name": "@rljson/org",
+
+  // 1-2 sentence summary about this repo.
+  "summary": "Organization of Units for access control: flat Units forming a Tenant tree, Scope inheritance, groups, memberships, sharing rules; class Org implements OrgResolver of @rljson/access-control.",
+
+  // 1-3 bullet points: the problem space.
+  "domain": [
+    "Units stored flat (id, parent, info), Root Unit = Tenant boundary; rootOf, inScope (Unit + subtree), subtreeOf, ancestorsOf; unitRowsFromTree reads a Rljson trees table",
+    "sharing: ShareRule (free directions, default self + down), sharingPartners with Unit selectors, sharingAcceptances for copies across Tenants; unitRelease, mayShare",
+    "memberships in Units and groups (groupsOf, unitsOf); optional cache (default off); performance test 22k Units, 30k-object bulk"
+  ],
+
+  // The repos this one depends on and the repos depending on it.
+  // Keep the reason or the API behind each entry, not just the name.
+  "interfaces": {
+    // "<repo-a>": "why / API"
+    "uses": {
+      "access-control": "implements OrgResolver; types UnitRelease, ShareAccess, ShareMode; can() in the tests"
+    },
+
+    // "<repo-b>": "why / API"
+    "usedBy": {}
+  }
+}
