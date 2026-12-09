@@ -4,13 +4,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@rljson/access-control': link:./.gg/ts_links/@rljson/access-control
+
 importers:
 
   .:
     dependencies:
       '@rljson/access-control':
-        specifier: 0.1.1
-        version: 0.1.1
+        specifier: link:.gg/ts_links/@rljson/access-control
+        version: link:.gg/ts_links/@rljson/access-control
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -200,10 +203,6 @@ packages:
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
-
-  '@rljson/access-control@0.1.1':
-    resolution: {integrity: sha512-hvIoprFUs7Sfp4LTa1ucOSCjYaGPmj//eZthxLBleQA+4xJVODQmkVQoEVqmtavgdvAPkH74Q16r2HNP3R1Bgg==}
-    engines: {node: '>=22'}
 
   '@rljson/dna-rljson@0.4.0':
     resolution: {integrity: sha512-w5RpVjRv0719GBvotxmmMLyMgLF2UApbJx03ElkITJspjA9Prtf1y/mpPY3AqGpv0+q4UmxKesDUKRcGZpHGLA==}
@@ -1220,8 +1219,6 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@oxc-project/types@0.160.0': {}
-
-  '@rljson/access-control@0.1.1': {}
 
   '@rljson/dna-rljson@0.4.0':
     dependencies:
