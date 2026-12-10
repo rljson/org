@@ -50,6 +50,6 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@rljson/access-control": "0.1.1"
+    "@rljson/access-control": "0.2.0"
   }
 }
