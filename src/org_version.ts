@@ -2,4 +2,4 @@
 // Kept in sync by test/org_version.spec.ts.
 
 /** The version of the `@rljson/org` package. */
-export const orgVersion = '0.1.0';
+export const orgVersion = '0.1.1';

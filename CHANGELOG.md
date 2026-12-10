@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Use `@rljson/access-control` 0.2.0, which adds `rightsBeyond()`; `Org`
+  is unchanged
+
+## 0.1.0
+
 - `Org` builds the organization from plain rows: Units stored flat with the
   ID of their parent, groups, memberships, sharing partner entries and
   acceptances; the last row of every ID counts, withdrawn rows are dropped;
