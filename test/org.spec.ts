@@ -287,6 +287,45 @@ describe.each<OrgOptions>([{ cache: false }, { cache: true }])(
         });
       });
 
+      it('ignores an entry that only permits sharing', () => {
+        const permitted = Org.example(
+          {
+            sharingPartners: [
+              partner({
+                id: 'p-permit',
+                fromUnit: 'east-1',
+                toUnit: 'west',
+                standing: false,
+              }),
+              partner({
+                id: 'p-stand',
+                fromUnit: 'east-2',
+                toUnit: 'west',
+                standing: true,
+              }),
+            ],
+          },
+          options,
+        );
+        expect(permitted.unitRelease('east-1', 'west', 'document')).toBe(
+          undefined,
+        );
+        expect(permitted.unitRelease('east-2', 'west', 'document')).toEqual({
+          mode: 'link',
+          access: 'read',
+        });
+        // The entry still permits the release of single objects
+        expect(
+          permitted.mayShare({
+            ownerUnit: 'east-1',
+            toUnit: 'west',
+            objectType: 'document',
+            access: 'read',
+            mode: 'link',
+          }).allowed,
+        ).toBe(true);
+      });
+
       it('applies only to the named Units, not to the Units below them', () => {
         expect(released.unitRelease('east', 'company', 'document')).toBe(
           undefined,

@@ -604,6 +604,8 @@ export class Org implements OrgResolver {
     const otherTenant = this.rootOf(fromUnit) !== this.rootOf(toUnit);
     let best: UnitRelease | undefined;
     for (const entry of this._entries(fromUnit, toUnit, objectType)) {
+      // An entry that only permits sharing opens nothing by itself
+      if (entry.standing === false) continue;
       const release: UnitRelease = {
         mode: entry.mode,
         access: otherTenant && entry.mode === 'link' ? 'read' : entry.access,
