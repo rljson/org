@@ -128,6 +128,14 @@ export interface SharingPartnerRow {
   /** Whether the original or a copy is shared. */
   readonly mode: ShareMode;
 
+  /**
+   * Whether the entry is also a standing release of every object of the
+   * type. Missing or `true`: it is, `can()` opens the objects through it.
+   * `false`: the entry only permits sharing, and reading needs a release
+   * of its own for each object.
+   */
+  readonly standing?: boolean;
+
   /** `true` once the entry is withdrawn. */
   readonly revoked?: boolean;
 }

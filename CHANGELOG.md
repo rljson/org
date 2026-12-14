@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `standing` to a sharing partner entry: `false` makes it only the
+  permission to share, so `unitRelease()` ignores it and every object needs
+  a release of its own; missing or `true` keeps the standing release
+
 - Use `@rljson/access-control` 0.2.0, which adds `rightsBeyond()`; `Org`
   is unchanged
 

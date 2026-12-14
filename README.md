@@ -127,9 +127,11 @@ sharing order across from Unit store-s to Unit store-n needs a sharing partner e
   of a Unit, the Units below a Unit, a category or a function
 - `directionOf()` tells where a receiving Unit stands, seen from an Owner
   Unit: `self`, `down`, `up`, `across` or `otherTenant`
-- `unitRelease()` answers step 5 of `can()`: the widest sharing partner
-  entry from the Owner Unit to the Unit of the subject; a link to another
-  Tenant only ever reads
+- `unitRelease()` answers step 5 of `can()`: the widest standing sharing
+  partner entry from the Owner Unit to the Unit of the subject; a link to
+  another Tenant only ever reads. An entry with `standing: false` only
+  permits sharing and opens nothing by itself: reading then needs a release
+  of its own for each object
 - `mayShare()` checks a release before it is written: free directions of
   the `ShareRule` (default: `self` and `down`), otherwise a sharing partner
   entry that covers access and mode; across Tenants a copy also needs the
